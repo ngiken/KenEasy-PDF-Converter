@@ -23,7 +23,7 @@
 <br/>
 
 <img alt="Use online" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-ngiken.github.io-fb7299?style=for-the-badge">
-<img alt="Version" src="https://img.shields.io/badge/version-0.3.7-0071e3?style=for-the-badge">
+<img alt="Version" src="https://img.shields.io/badge/version-0.3.8-0071e3?style=for-the-badge">
 <img alt="Privacy" src="https://img.shields.io/badge/privacy-local%20only-00aeec?style=for-the-badge">
 <img alt="Tests" src="https://img.shields.io/badge/e2e-36%2F36-27c499?style=for-the-badge">
 <img alt="License" src="https://img.shields.io/badge/license-MIT-9aa4b2?style=for-the-badge">
@@ -192,6 +192,11 @@ npm run capture:readme   # 重建 README 截图与 GIF
 ---
 
 ## 更新记录
+
+### v0.3.8
+
+- 队列行补全键盘操作：聚焦队列项时支持 `Alt+↑` / `Alt+↓` 上下微调顺序、`Delete` 移除当前项，并自动跟随恢复焦点与刷新计数
+- 统一 `config.js`、页面与 README 版本号至 `0.3.8`
 
 ### v0.3.7
 

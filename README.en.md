@@ -23,7 +23,7 @@ Everything runs in your browser: **no upload, install, or account**.
 <br/>
 
 <img alt="Use online" src="https://img.shields.io/badge/use%20online-ngiken.github.io-fb7299?style=for-the-badge">
-<img alt="Version" src="https://img.shields.io/badge/version-0.3.6-0071e3?style=for-the-badge">
+<img alt="Version" src="https://img.shields.io/badge/version-0.3.8-0071e3?style=for-the-badge">
 <img alt="Privacy" src="https://img.shields.io/badge/privacy-local%20only-00aeec?style=for-the-badge">
 <img alt="Tests" src="https://img.shields.io/badge/e2e-36%2F36-27c499?style=for-the-badge">
 <img alt="License" src="https://img.shields.io/badge/license-MIT-9aa4b2?style=for-the-badge">
@@ -192,6 +192,11 @@ The suite creates, downloads, and parses real PDFs. It covers data rules, mixed 
 ---
 
 ## Changelog
+
+### v0.3.8
+
+- **Queue Row Keyboard Controls**: Added `Alt+↑` / `Alt+↓` reordering and `Delete` removal directly on focused queue rows with automatic focus preservation and live counter updates.
+- **Version Alignment**: Unified version metadata and asset cache keys across `web/index.html`, `web/config.js`, and documentation to `v0.3.8`.
 
 ### v0.3.6
 

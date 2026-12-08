@@ -289,7 +289,7 @@
     if (item && item.previewUrl) URL.revokeObjectURL(item.previewUrl);
   }
 
-  function removeItem(id) {
+  function removeItem(id, restoreFocus) {
     if (state.busy) return;
     var index = state.items.findIndex(function (item) { return item.id === id; });
     if (index < 0 || state.items[index].removing) return;
@@ -306,6 +306,15 @@
       state.completed = false;
       hideStatus();
       renderList();
+      if (restoreFocus) {
+        if (state.items.length) {
+          var nextIdx = Math.min(liveIndex, state.items.length - 1);
+          var nextHandle = els.fileList.querySelector('[data-id="' + state.items[nextIdx].id + '"] .handle');
+          if (nextHandle) nextHandle.focus();
+        } else if (els.dropzone) {
+          els.dropzone.focus();
+        }
+      }
     }
     if (!row) { removeNow(); return; }
     row.classList.add("removing");
@@ -348,7 +357,7 @@
     renderList();
   }
 
-  function moveItem(id, direction) {
+  function moveItem(id, direction, focusRow) {
     if (state.busy) return;
     var index = state.items.findIndex(function (item) { return item.id === id; });
     var next = index + direction;
@@ -357,8 +366,8 @@
     state.items.splice(index, 1);
     state.items.splice(next, 0, moved);
     renderList();
-    var handle = els.fileList.querySelector('[data-id="' + id + '"] .handle');
-    if (handle) handle.focus();
+    var target = els.fileList.querySelector(focusRow ? '[data-id="' + id + '"]' : '[data-id="' + id + '"] .handle');
+    if (target) target.focus();
     toast(t("reordered", { name: moved.name, position: next + 1 }));
   }
 
@@ -366,6 +375,18 @@
     var row = document.createElement("li");
     row.className = "file-item" + (item.errorKey ? " is-error" : "") + (state.completed && !item.errorKey ? " is-done" : "");
     row.dataset.id = item.id;
+    row.tabIndex = 0;
+    row.addEventListener("keydown", function (event) {
+      if (event.altKey && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
+        event.preventDefault();
+        event.stopPropagation();
+        moveItem(item.id, event.key === "ArrowUp" ? -1 : 1, event.target === row);
+      } else if (event.key === "Delete") {
+        event.preventDefault();
+        event.stopPropagation();
+        removeItem(item.id, true);
+      }
+    });
     if (item.isNew) {
       row.classList.add("new-item");
       row.style.animationDelay = newIndex * 55 + "ms";

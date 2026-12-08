@@ -3,7 +3,7 @@
   "use strict";
 
   var config = {
-    version: "0.3.6",
+    version: "0.3.8",
     storageKeys: {
       language: "keneasy-pdf-lang",
       appearance: "keneasy-pdf-appearance",
